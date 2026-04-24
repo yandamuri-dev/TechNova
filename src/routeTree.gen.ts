@@ -12,9 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PartnerProgramRouteImport } from './routes/partner-program'
+import { Route as PartnerPlanRouteImport } from './routes/partner-plan'
+import { Route as PartnerPaymentRouteImport } from './routes/partner-payment'
 import { Route as PartnerDashboardRouteImport } from './routes/partner-dashboard'
 import { Route as PartnerCommsRouteImport } from './routes/partner-comms'
 import { Route as NetworkingRouteImport } from './routes/networking'
+import { Route as MyPlansRouteImport } from './routes/my-plans'
 import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
@@ -40,6 +43,16 @@ const PartnerProgramRoute = PartnerProgramRouteImport.update({
   path: '/partner-program',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnerPlanRoute = PartnerPlanRouteImport.update({
+  id: '/partner-plan',
+  path: '/partner-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerPaymentRoute = PartnerPaymentRouteImport.update({
+  id: '/partner-payment',
+  path: '/partner-payment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PartnerDashboardRoute = PartnerDashboardRouteImport.update({
   id: '/partner-dashboard',
   path: '/partner-dashboard',
@@ -53,6 +66,11 @@ const PartnerCommsRoute = PartnerCommsRouteImport.update({
 const NetworkingRoute = NetworkingRouteImport.update({
   id: '/networking',
   path: '/networking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyPlansRoute = MyPlansRouteImport.update({
+  id: '/my-plans',
+  path: '/my-plans',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MessagesRoute = MessagesRouteImport.update({
@@ -111,9 +129,12 @@ export interface FileRoutesByFullPath {
   '/knowledge': typeof KnowledgeRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
+  '/my-plans': typeof MyPlansRoute
   '/networking': typeof NetworkingRoute
   '/partner-comms': typeof PartnerCommsRoute
   '/partner-dashboard': typeof PartnerDashboardRoute
+  '/partner-payment': typeof PartnerPaymentRoute
+  '/partner-plan': typeof PartnerPlanRoute
   '/partner-program': typeof PartnerProgramRoute
   '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
@@ -128,9 +149,12 @@ export interface FileRoutesByTo {
   '/knowledge': typeof KnowledgeRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
+  '/my-plans': typeof MyPlansRoute
   '/networking': typeof NetworkingRoute
   '/partner-comms': typeof PartnerCommsRoute
   '/partner-dashboard': typeof PartnerDashboardRoute
+  '/partner-payment': typeof PartnerPaymentRoute
+  '/partner-plan': typeof PartnerPlanRoute
   '/partner-program': typeof PartnerProgramRoute
   '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
@@ -146,9 +170,12 @@ export interface FileRoutesById {
   '/knowledge': typeof KnowledgeRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
+  '/my-plans': typeof MyPlansRoute
   '/networking': typeof NetworkingRoute
   '/partner-comms': typeof PartnerCommsRoute
   '/partner-dashboard': typeof PartnerDashboardRoute
+  '/partner-payment': typeof PartnerPaymentRoute
+  '/partner-plan': typeof PartnerPlanRoute
   '/partner-program': typeof PartnerProgramRoute
   '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
@@ -165,9 +192,12 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/login'
     | '/messages'
+    | '/my-plans'
     | '/networking'
     | '/partner-comms'
     | '/partner-dashboard'
+    | '/partner-payment'
+    | '/partner-plan'
     | '/partner-program'
     | '/profile'
     | '/signup'
@@ -182,9 +212,12 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/login'
     | '/messages'
+    | '/my-plans'
     | '/networking'
     | '/partner-comms'
     | '/partner-dashboard'
+    | '/partner-payment'
+    | '/partner-plan'
     | '/partner-program'
     | '/profile'
     | '/signup'
@@ -199,9 +232,12 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/login'
     | '/messages'
+    | '/my-plans'
     | '/networking'
     | '/partner-comms'
     | '/partner-dashboard'
+    | '/partner-payment'
+    | '/partner-plan'
     | '/partner-program'
     | '/profile'
     | '/signup'
@@ -217,9 +253,12 @@ export interface RootRouteChildren {
   KnowledgeRoute: typeof KnowledgeRoute
   LoginRoute: typeof LoginRoute
   MessagesRoute: typeof MessagesRoute
+  MyPlansRoute: typeof MyPlansRoute
   NetworkingRoute: typeof NetworkingRoute
   PartnerCommsRoute: typeof PartnerCommsRoute
   PartnerDashboardRoute: typeof PartnerDashboardRoute
+  PartnerPaymentRoute: typeof PartnerPaymentRoute
+  PartnerPlanRoute: typeof PartnerPlanRoute
   PartnerProgramRoute: typeof PartnerProgramRoute
   ProfileRoute: typeof ProfileRoute
   SignupRoute: typeof SignupRoute
@@ -248,6 +287,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnerProgramRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partner-plan': {
+      id: '/partner-plan'
+      path: '/partner-plan'
+      fullPath: '/partner-plan'
+      preLoaderRoute: typeof PartnerPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner-payment': {
+      id: '/partner-payment'
+      path: '/partner-payment'
+      fullPath: '/partner-payment'
+      preLoaderRoute: typeof PartnerPaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/partner-dashboard': {
       id: '/partner-dashboard'
       path: '/partner-dashboard'
@@ -267,6 +320,13 @@ declare module '@tanstack/react-router' {
       path: '/networking'
       fullPath: '/networking'
       preLoaderRoute: typeof NetworkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-plans': {
+      id: '/my-plans'
+      path: '/my-plans'
+      fullPath: '/my-plans'
+      preLoaderRoute: typeof MyPlansRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/messages': {
@@ -345,9 +405,12 @@ const rootRouteChildren: RootRouteChildren = {
   KnowledgeRoute: KnowledgeRoute,
   LoginRoute: LoginRoute,
   MessagesRoute: MessagesRoute,
+  MyPlansRoute: MyPlansRoute,
   NetworkingRoute: NetworkingRoute,
   PartnerCommsRoute: PartnerCommsRoute,
   PartnerDashboardRoute: PartnerDashboardRoute,
+  PartnerPaymentRoute: PartnerPaymentRoute,
+  PartnerPlanRoute: PartnerPlanRoute,
   PartnerProgramRoute: PartnerProgramRoute,
   ProfileRoute: ProfileRoute,
   SignupRoute: SignupRoute,

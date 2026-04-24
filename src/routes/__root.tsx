@@ -2,6 +2,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 
 import appCss from "../styles.css?url";
 import { RoleProvider } from "@/lib/role-context";
+import { GroupsProvider } from "@/lib/groups-context";
 import { AppLayout } from "@/components/AppLayout";
 import { AuthProvider, useAuth } from "@/lib/auth-context";
 import { useLocation, useNavigate } from "@tanstack/react-router";
@@ -101,9 +102,11 @@ function RootComponent() {
   return (
     <AuthProvider>
       <RoleProvider>
-        <AuthGate>
-          <Outlet />
-        </AuthGate>
+        <GroupsProvider>
+          <AuthGate>
+            <Outlet />
+          </AuthGate>
+        </GroupsProvider>
       </RoleProvider>
     </AuthProvider>
   );

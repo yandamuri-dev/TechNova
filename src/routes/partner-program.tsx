@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +14,7 @@ export const Route = createFileRoute("/partner-program")({
 });
 
 function PartnerProgramPage() {
+  const navigate = useNavigate();
   const completed = onboardingSteps.filter((s) => s.done).length;
   const pct = Math.round((completed / onboardingSteps.length) * 100);
 
@@ -24,7 +25,7 @@ function PartnerProgramPage() {
       {/* Tier cards */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {partnerTiers.map((t) => (
-          <Card key={t.name} className={cn("relative overflow-hidden p-6", t.name === "Gold" && "ring-2 ring-accent")}>
+          <Card key={t.name} className="relative overflow-hidden p-6">
             <div className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-r", t.color)} />
             <div className="flex items-center gap-2">
               <Award className="h-5 w-5" />
@@ -38,7 +39,7 @@ function PartnerProgramPage() {
               <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 text-success" /> {t.bonus} incentive bonus</li>
               <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 text-success" /> {t.review} business review</li>
             </ul>
-            <Button className="mt-6 w-full" variant={t.name === "Gold" ? "default" : "outline"}>Apply for {t.name}</Button>
+            <Button className="mt-6 w-full" variant="outline" onClick={() => navigate({ to: "/partner-plan" })}>Apply for {t.name}</Button>
           </Card>
         ))}
       </div>
